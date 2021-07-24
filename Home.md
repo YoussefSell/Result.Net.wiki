@@ -11,6 +11,6 @@ there are three types of the Result objects
 when you will use the Result object you are not going to instantiate the object directly using the new keyword (which you can by the way), but you will utilize one of the static methods on the Result type to create your instance.
   
 to create a successful result use Result.Success(), and to create a failure result use Result.Failure().  
-for more details on the available method check the helpers method page
+for more details on the available method check the [helper methods page](https://github.com/YoussefSell/Result.Net/wiki/Helper-methods).
 
 
