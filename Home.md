@@ -36,17 +36,17 @@ public partial class Result
      public IDictionary<string, object> MetaData { get; }
 }
 ```
-* Result.Status:  
+* **Result.Status**:  
 the status property is an enum with two values: Failed & Succeed, it is used to define the Result status.
-* Result.Message:  
+* **Result.Message**:  
 the message property is used to describe the result status, we only using it if the result has a Failed status, to describe in human-readable format what went wrong.
-* Result.Code:  
+* **Result.Code**:  
 the code property is used to describe the result status, we use this property to enable machine-to-machine communication. utilizing a predefined list of error codes, I already have a predefined list of common codes (you can find them in [ResultCode](https://github.com/YoussefSell/Result.Net/blob/main/src/Result.Net/Constants/ResultCode.cs)), and you can add your own.
-* Result.LogTraceCode:
+* **Result.LogTraceCode**:
 the log trace code property is a random unique string used as code and attached to the result operation to locate the result in your logs.
-* Result.Errors:  
+* **Result.Errors**:  
 the error collection property is used to attach a more detailed explanation in terms of errors associated with result failure.
-* Result.MetaData:  
+* **Result.MetaData**:  
 the metadata property is a key-value pair collection to attach some additional data with the operation result.
 
 ## Helper functions:
