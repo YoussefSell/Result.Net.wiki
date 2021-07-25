@@ -76,6 +76,6 @@ public class ListResult<TData> : Result<IReadOnlyCollection<TData>>
      public int Count { get; }
 }
 ```
-* **ListResult<<TData>>.Count **:  
+* **ListResult<<TData>>.Count**:  
 the data property is used to store the output data of the operation.
   
