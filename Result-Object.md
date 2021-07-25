@@ -64,7 +64,7 @@ public class Result<TData> : Result
 * **Result<<TData>>.Data**:  
 the data property is used to store the output data of the operation.
   
-**3- ListResult<TData>**:  
+**3- ListResult<<TData>>**:  
 same as `Result<TData>` but it used if the generic type is a list, so that instead of using `Result<IEnumerable<float>>` we use `ListResult<float>`, which is internally driving from `Result<IReadOnlyCollection<TData>>`.  
 this type also has one property over the `Result<TData>` type.
 ```csharp
@@ -76,6 +76,6 @@ public class ListResult<TData> : Result<IReadOnlyCollection<TData>>
      public int Count { get; }
 }
 ```
-* **ListResult<TData>.Count **:  
+* **ListResult<<TData>>.Count **:  
 the data property is used to store the output data of the operation.
   
