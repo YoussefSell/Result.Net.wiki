@@ -3,7 +3,7 @@ to get started using the library you can install it from the [NuGet](https://www
   
 Result.Net is a library that exposes a Result object that allows you to encapsulate the execution status of an operation so that instead of throwing exceptions you return a result object that describes the status of the execution, this is a common pattern you may want to read this article "[To Throw or To Return (Exceptions vs Result Object)?](https://youssefsellami.com/exceptions_vs_result_object)" for more details on when to use the Result Object pattern over exception and when not.
   
-there are three types of the Result objects
+the library gives you three types of the Result objects:
 1. **Result**: this type is used to describe the execution status of a void method with no return value.
 2. **Result<TData>**: this type is a generic type that drives from Result, and is used to describe the execution status of a method with a return value.
 3. **ListResult<TData>**: same as Result<TData> but it used if the TData is list, so that instead of using Result<IEnumerable<float>> we use ListResult<float>, which is internal driving from Result<IReadOnlyCollection<TData>>.
