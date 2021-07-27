@@ -56,17 +56,97 @@ var result = Result.Failure()
 ```
   
 **- .WithCode()**  
-use this function to add a error code to the Result Obejct.
+use this function to add an error code to the Result Obejct.  
+there is a list of predined error codes that you can use [ResultCode](https://github.com/YoussefSell/Result.Net/blob/main/src/Result.Net/Constants/ResultCode.cs)
 ```csharp
-// create failure result and a message to it
+// create failure result and a error code to it
 var result = Result.Failure()
      .WithCode("validation_failed");
+
+// or
+var result = Result.Failure()ValidationFailed 
+     .WithCode(ResultCode.ValidationFailed);
 ```
   
 **- .WithLogTraceCode()**  
-use this function to add a log trace code to the Result Obejct.
+use this function to add a log trace code to the Result Obejct.  
+useful to locate the errors in your logs.
 ```csharp
-// create failure result and a message to it
+// create failure result and a log trace code to it
 var result = Result.Failure()
      .WithLogTraceCode("1TrEcZIDd938DsJZ948");
 ```
+  
+**- .WithErrors()**  
+use this function to add error objects to the Result Obejct.  
+```csharp
+// create failure result and add a result error to it
+var result = Result.Failure()
+     .WithError(nnew ResultError(
+         message: "email host is not allowed",
+         code: ("invalid_email_host"));
+
+// or you can add a list
+var result = Result.Failure()
+     .WithError(new []
+     {
+          new ResultError(
+               message: "email host is not allowed",
+               code: ("invalid_email_host")
+     });
+```
+  
+**- .WithMataData()**  
+use this function to add a key/value metadata to the Result Obejct.  
+useful to add some context about execution result.  
+the value property is of type object so that it can be any type.
+```csharp
+// create failure result and add a result error to it
+var result = Result.Failure()
+     .WithMataData("email", "example@nonvalid.com")
+     .WithMataData("email_host", "onvalid.com");
+```
+    
+here you can find a list of extension methods used to check the result object status.
+```csharp
+// get the execution result of some operation
+var result = someOperation(param1, pram2);
+
+// to check if the result is a failure
+if (result.IsFailure() {
+      // your code ...
+}
+
+// to check if the result is a Success
+if (result.IsSuccess() {
+      // your code ...
+}
+
+// to check if the result has any errors
+if (result.HasErrors() {
+      // your code ...
+}
+
+// to check if the result has any meta-data
+if (result.HasMetaData() {
+      // your code ...
+}
+
+// to check if the result has failed because of a given error code
+if (result.FailedBecause("invalid_email_host") {
+      // your code ...
+}
+
+// get the execution result of some operation with a list return type
+var listResult = someOperation(param1, pram2);
+
+// check if the list is empty
+if (listResult.IsListEmpty()) {
+      // your code ...
+}
+
+```
+
+
+
+
