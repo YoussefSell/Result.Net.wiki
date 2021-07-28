@@ -16,8 +16,8 @@ public Result DoSomeWork()
   }
 }
 ```
-you can check the code of the function to see what it does to convert the exception to a result object [`ToResult()`]( https://github.com/YoussefSell/Result.Net/blob/4eb700d709c0e0c390e3fcbb6ebe93ab883d3f86/src/Result.Net/Result.Extensions.cs#L165)  
-if you want to add the exception as an error to an existing resut object you can use `WithErrors()`
+you can check the code of the function to see what it does to convert the exception to a result object [`ToResult()`]( https://github.com/YoussefSell/Result.Net/blob/1e463a6ead905bdf54a6009ccb7e27af6acb7081/src/Result.Net/Result.Extensions.cs#L188)  
+if you want to add the exception as an error to an existing result object you can use `WithErrors()`
 ```csharp
 public Result DoSomeWork()
 {
@@ -36,7 +36,7 @@ public Result DoSomeWork()
 ### 2- Converting Result objects to an exception:
 to convert a result object to an exception you use this function `ToException()`, the return type of this function is a custom exception type which is `ResultException` this type inherits from Exception and add few props on top of it.
 ```csharp
-public class ResultException : Exception {
+public class ResultException: Exception {
 
     /// <summary>
     /// the error code associated with this result exception
@@ -70,7 +70,7 @@ if (result.IsFailure()) {
 }
 
 ```
-now let say that you want to convert the result object to a custom exception type base on the result object failure, utilizing the Code property we can do that very easily. we just need to register a mapping between the Code and our exception using `ResultExceptionMapper` here is an example:
+now let say that you want to convert the result object to a custom exception type base on the result object failure, utilizing the Code property we can do that very easily. we just need to register mapping between the Code and our exception using `ResultExceptionMapper` here is an example:
 ```csharp
 // let assume that we need to throw an exception of type InvalidEmailHostException 
 // when the operation failed because the email has an invalid host.
