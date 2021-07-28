@@ -8,11 +8,12 @@ the library gives you three types of the Result objects:
 2. **Result<>**: this type is a generic type that drives from Result, and is used to describe the execution status of a method with a return value.
 3. **ListResult<>**: same as `Result<TData>` but it used if the generic type is a list, so that instead of using `Result<IEnumerable<float>>` we use `ListResult<float>`, which is internal driving from `Result<IReadOnlyCollection<TData>>`.
   
-for more details on each Result object type, check out the [Result Object Page](https://github.com/YoussefSell/Result.Net/wiki/Result-Object).
+[Result Object Page](https://github.com/YoussefSell/Result.Net/wiki/Result-Object):  
+check this page for more details on each Result object type.
   
-when you will use the Result object you are not going to instantiate the object directly using the new keyword (which you can by the way), but you will utilize one of the static methods on the Result type to create your instance.
+[helper methods page](https://github.com/YoussefSell/Result.Net/wiki/Helper-methods):    
+this page contains a detailed description of all methods that you can use to manipulate the Result Object.
   
-to create a successful result use `Result.Success()`, and to create a failure result use `Result.Failure()`.  
-for more details on the available method check the [helper methods page](https://github.com/YoussefSell/Result.Net/wiki/Helper-methods).
-
+[Working with Exceptions](https://github.com/YoussefSell/Result.Net/wiki/Working-with-Exceptions):  
+On this page, you will learn how to combine exceptions with result objects. 
 
