@@ -113,27 +113,27 @@ here you can find a list of extension methods used to check the result object st
 var result = someOperation(param1, pram2);
 
 // to check if the result is a failure
-if (result.IsFailure() {
+if (result.IsFailure()) {
       // your code ...
 }
 
 // to check if the result is a Success
-if (result.IsSuccess() {
+if (result.IsSuccess()) {
       // your code ...
 }
 
 // to check if the result has any errors
-if (result.HasErrors() {
+if (result.HasErrors()) {
       // your code ...
 }
 
 // to check if the result has any meta-data
-if (result.HasMetaData() {
+if (result.HasMetaData()) {
       // your code ...
 }
 
 // to check if the result has failed because of a given error code
-if (result.FailedBecause("invalid_email_host") {
+if (result.FailedBecause("invalid_email_host")) {
       // your code ...
 }
 
