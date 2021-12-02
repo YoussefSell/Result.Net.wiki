@@ -1,5 +1,5 @@
 # Result.Net
-to get started using the library you can install it from the [NuGet](https://www.nuget.org/packages/YoussefSell.Result.Net/) package manager `Install-Package Result.Net`
+to get started using the library you can install it from the [NuGet](https://www.nuget.org/packages/Result.Net/) package manager `Install-Package Result.Net`
   
 Result.Net is a library that exposes a Result object that allows you to encapsulate the execution status of an operation so that instead of throwing exceptions you return a result object that describes the status of the execution, this is a common pattern you may want to read this article "[To Throw or To Return (Exceptions vs Result Object)?](https://youssefsellami.com/exceptions_vs_result_object)" for more details on when to use the Result Object pattern over exception and when not.
   
