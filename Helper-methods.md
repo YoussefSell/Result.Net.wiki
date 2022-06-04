@@ -64,7 +64,7 @@ var result = Result.Failure()
      .WithCode("validation_failed");
 
 // or
-var result = Result.Failure()ValidationFailed 
+var result = Result.Failure() 
      .WithCode(ResultCode.ValidationFailed);
 ```
   
@@ -76,23 +76,37 @@ useful to locate the errors in your logs.
 var result = Result.Failure()
      .WithLogTraceCode("1TrEcZIDd938DsJZ948");
 ```
+
+**- .WithError()**
+use this function to register a single error.
+```csharp
+// attach a result error
+var result = Result.Failure()
+     .WithError(new ResultError(
+         message: "email host is not allowed",
+         code: "invalid_email_host");
+
+// attach a result error with a shorter version
+var result = Result.Failure()
+     .WithError("email host is not allowed", "invalid_email_host");
+
+// attach a result error with an exception
+var result = Result.Failure()
+     .WithError(new Exception("this is a test exception"));
+```
   
 **- .WithErrors()**  
 use this function to add error objects to the Result Obejct.  
 ```csharp
-// create failure result and add a result error to it
+// add a list of errors
 var result = Result.Failure()
-     .WithError(nnew ResultError(
-         message: "email host is not allowed",
-         code: ("invalid_email_host"));
-
-// or you can add a list
-var result = Result.Failure()
-     .WithError(new []
+     .WithErrors(new []
      {
           new ResultError(
                message: "email host is not allowed",
-               code: ("invalid_email_host")
+               code: "invalid_email_host"),
+
+          new ResultError(new Exception("this is a test exception")),
      });
 ```
   
@@ -146,7 +160,38 @@ if (listResult.IsListEmpty()) {
 }
 
 ```
+**- .Match<<TResult>>()**  
+use this extension method to match the status of the result and execute an Action based on the success or the failure status.
+```csharp
+var result = DoSomeWork();
 
+// or you can use the Match extension
+result.Match(
+      // the action to run on success
+      onSuccess: result => {
+        Console.WriteLine("executed if result has a success status");
+      },
+      // the action to run on failure
+      onFailure: result => {
+        Console.WriteLine("executed if result has a failure status");
+      });
+```
+**- .Match<TResult, TOut>()**  
+use this extension method to match the status of the result and execute a function based on the success or the failure status and return a value.
+```csharp
+var result = DoSomeWork();
 
-
+// you can also return a value
+var output = result.Match(
+      // the func to run on success
+      onSuccess: result => {
+        Console.WriteLine("executed if result has a success status");
+        return "test";
+      },
+      // the func to run on failure
+      onFailure: result => {
+        Console.WriteLine("executed if result has a failure status");
+        return "test";
+      });
+```
 
