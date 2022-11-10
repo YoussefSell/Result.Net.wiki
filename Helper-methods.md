@@ -63,7 +63,7 @@ var result = Result.Failure()
      .WithErrorCode("invalid_email_host")
      .WithLocalizedMessage();
 ```
-for more information check out the "Localized Messages" page
+for more information check out the [Working With Localization](https://github.com/YoussefSell/Result.Net/wiki/Working-With-Localization) page
 
 **- .WithCode()**  
 use this function to add an error code to the Result Object.  
