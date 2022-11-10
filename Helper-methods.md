@@ -1,7 +1,7 @@
 you will find several helper functions both static and extension methods that will help you create your result object instance in a chaining manner.
 
 ### 1- Static Methods:
-a list of static methods that you can use to create a Result Object instance with both Success and failed status.
+You can use a list of static methods to create a Result Object instance with both Success and failed status.
   
 **- Result.Success()**  
 a static method on the Result class this function is your entry to create a Result instance with a Success status.
@@ -20,7 +20,7 @@ Result<float> successResult = Result.Success<float>(1.1);
 **- Result.ListSuccess<>()**  
 a static method to create a Result object for a list with a success status
 ```csharp
-// create success result instance for a list result
+// create a success result instance for a list result
 ListResult<float> successResult = Result.ListSuccess<float>(new float[] { 1.1, 2.2, 3.3 });
 ```
   
@@ -34,32 +34,42 @@ Result failureResult = Result.Failure();
 **- Result.Failure<>()**  
 a generic overload on the `Result.Failure()` method to create a `Result<TData>` instance with a Failed status and a value.
 ```csharp
-// create failure result instance with a float value
+// create a failure result instance with a float value
 Result<float> failureResult = Result.Failure<float>();
 ```
   
 **- Result.ListFailure<>()**  
 a static method to create a Result object for a list with a Failed status
 ```csharp
-// create failure result instance for a list result
+// create a failure result instance for a list result
 ListResult<float> failureResult = Result.ListFailure<float>();
 ```
 ### 2- Extension method:
 a list of extension methods that you can use to customize the Result object instance.
 
 **- .WithMessage()**  
-use this function to add a message to the Result Obejct.
+use this function to add a message to the Result Object.
 ```csharp
-// create failure result and a message to it
+// create a failure result and a message to it
 var result = Result.Failure()
      .WithMessage("failed to process the email");
 ```
   
-**- .WithCode()**  
-use this function to add an error code to the Result Obejct.  
-there is a list of predined error codes that you can use [ResultCode](https://github.com/YoussefSell/Result.Net/blob/main/src/Result.Net/Constants/ResultCode.cs)
+**- .WithLocalizedMessage()**  
+use this function to add a localized message to the Result Object.
 ```csharp
-// create failure result and a error code to it
+// create a failure result and a message to it
+var result = Result.Failure()
+     .WithErrorCode("invalid_email_host")
+     .WithLocalizedMessage();
+```
+for more information check out the "Localized Messages" page
+
+**- .WithCode()**  
+use this function to add an error code to the Result Object.  
+there is a list of predefined error codes that you can use [ResultCode](https://github.com/YoussefSell/Result.Net/blob/main/src/Result.Net/Constants/ResultCode.cs)
+```csharp
+// create a failure result and an error code to it
 var result = Result.Failure()
      .WithCode("validation_failed");
 
@@ -69,7 +79,7 @@ var result = Result.Failure()
 ```
   
 **- .WithLogTraceCode()**  
-use this function to add a log trace code to the Result Obejct.  
+use this function to add a log trace code to the Result Object.  
 useful to locate the errors in your logs.
 ```csharp
 // create failure result and a log trace code to it
@@ -96,7 +106,7 @@ var result = Result.Failure()
 ```
   
 **- .WithErrors()**  
-use this function to add error objects to the Result Obejct.  
+use this function to add error objects to the Result Object.  
 ```csharp
 // add a list of errors
 var result = Result.Failure()
@@ -111,8 +121,8 @@ var result = Result.Failure()
 ```
   
 **- .WithMataData()**  
-use this function to add a key/value metadata to the Result Obejct.  
-useful to add some context about execution result.  
+use this function to add a key/value metadata to the Result Object.  
+useful to add some context about the execution results.  
 the value property is of type object so that it can be any type.
 ```csharp
 // create failure result and add a result error to it
