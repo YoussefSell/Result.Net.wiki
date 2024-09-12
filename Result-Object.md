@@ -5,7 +5,7 @@ the object itself is very simple and has a few properties.
 public class Result
 {
      /// <summary>
-     /// get the Status of the result.
+     /// Get the Status of the result.
      /// </summary>
      public ResultStatus Status { get; }
 
@@ -20,7 +20,7 @@ public class Result
      public string Code { get; set; }
 
      /// <summary>
-     /// get or set a unique log trace code used to trace the result in logs.
+     /// Get or set a unique log trace code used to trace the result in logs.
      /// </summary>
      public string LogTraceCode { get; set; }
 
@@ -31,7 +31,7 @@ public class Result
 
      /// <summary>
      /// Gets a collection of key/data pairs that provide additional 
-     /// meta data information about the operation result.
+     /// metadata information about the operation result.
      /// </summary>
      public IDictionary<string, object> MetaData { get; }
 }
@@ -56,26 +56,12 @@ the object has only one property over the Result type.
 public class Result<TData> : Result
 {
      /// <summary>
-     /// the data associated with result.
+     /// the data associated with the result.
      /// </summary>
      public TData Data { get; }
 }
 ```
 * **Result<<TData>>.Data**:  
-the data property is used to store the output data of the operation.
+The data property is used to store the operation output data.
   
-**3- ListResult<<TData>>**:  
-same as `Result<TData>` but it used if the generic type is a list, so that instead of using `Result<IEnumerable<float>>` we use `ListResult<float>`, which is internally driving from `Result<IReadOnlyCollection<TData>>`.  
-this type also has one property over the `Result<TData>` type.
-```csharp
-public class ListResult<TData> : Result<IReadOnlyCollection<TData>>
-{
-     /// <summary>
-     /// the count of the items in the list.
-     /// </summary>
-     public int Count { get; }
-}
-```
-* **ListResult<<TData>>.Count**:  
-the data property is used to store the output data of the operation.
   
