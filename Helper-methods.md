@@ -34,7 +34,6 @@ Result<float> failureResult = Result.Failure<float>();
 **- Result.Configure()**  
 The configuration of the result object.
 ```csharp
-// you can configure the behavior of the Result object using the central configuration method
 Result.Configure(config => {
   // here goes the configuration
 });
