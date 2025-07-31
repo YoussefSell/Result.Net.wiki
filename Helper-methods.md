@@ -31,6 +31,15 @@ A generic overload on the `Result.Failure()` method to create a `Result<TData>` 
 Result<float> failureResult = Result.Failure<float>();
 ```
   
+**- Result.Configure()**  
+The configuration of the result object.
+```csharp
+// you can configure the behavior of the Result object using the central configuration method
+Result.Configure(config => {
+  // here goes the configuration
+});
+```
+
 ### 2. Extension Methods:
 A list of extension methods that you can use to customize the Result object instance.
 
